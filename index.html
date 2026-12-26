@@ -348,6 +348,7 @@
       placeholder="Message QREN..."
     />
     <button id="qren-send">Send</button>
+    <button id="qren-read">🔊 Read aloud</button>
   </div>
 </section>
 
@@ -355,6 +356,7 @@
 (function () {
   const input = document.getElementById("qren-input");
   const send = document.getElementById("qren-send");
+  const readButton = document.getElementById("qren-read");
   const messages = document.getElementById("qren-messages");
 
   function addMessage(text, type) {
@@ -410,7 +412,13 @@ function speakReply(text) {
 
   window.speechSynthesis.speak(voice);
 }
-
+function readLatestReply() {
+  if (latestReply) {
+    speakReply(latestReply);
+  } else {
+    alert("QREN has not replied yet!");
+  }
+}
   function sendMessage() {
     const text = input.value.trim();
     if (!text) return;
@@ -418,12 +426,12 @@ function speakReply(text) {
     addMessage(text, "qren-user");
     input.value = "";
     const reply = getReply(text);
+    latestReply = reply;
 addMessage(reply, "qren-bot");
-speakReply(reply);
   }
 
   send.addEventListener("click", sendMessage);
-
+readButton.addEventListener("click", readLatestReply);
   input.addEventListener("keydown", function (event) {
     if (event.key === "Enter") sendMessage();
   });
