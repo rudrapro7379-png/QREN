@@ -366,49 +366,476 @@
     messages.appendChild(message);
     messages.scrollTop = messages.scrollHeight;
   }
+  
+const qrenKnowledge = [
 
-    const qrenKnowledge = [
+  // =========================
+  // ARTIFICIAL INTELLIGENCE
+  // =========================
+
   {
     topic: "Artificial Intelligence",
-    keywords: ["ai", "artificial intelligence"],
-    information: "Artificial Intelligence is technology that allows computers to perform tasks that normally require human intelligence, such as understanding language, recognizing patterns and solving problems."
+    keywords: ["ai", "artificial intelligence", "intelligent machines"],
+    information: "Artificial Intelligence (AI) is a branch of computer science that develops systems capable of performing tasks that normally require human intelligence. These tasks include understanding language, recognizing images, solving problems and learning patterns."
   },
   {
     topic: "Machine Learning",
-    keywords: ["machine learning", "ml"],
-    information: "Machine Learning is a branch of AI in which computers learn patterns from data and use those patterns to make predictions or decisions."
+    keywords: ["machine learning", "ml", "machines learning"],
+    information: "Machine Learning is a branch of AI that allows computers to learn patterns from data and improve their performance on tasks without being explicitly programmed for every situation."
   },
   {
-    topic: "Gravity",
-    keywords: ["gravity", "gravitation"],
-    information: "Gravity is a force of attraction between objects that have mass. Earth's gravity keeps us on the ground and makes objects fall towards Earth."
+    topic: "Deep Learning",
+    keywords: ["deep learning", "neural networks"],
+    information: "Deep Learning is a type of machine learning that uses neural networks with multiple layers to learn complex patterns. It is used in image recognition, speech recognition and language models."
   },
   {
-    topic: "Solar System",
-    keywords: ["solar system", "planets"],
-    information: "Our solar system consists of the Sun, eight planets, their moons, dwarf planets, asteroids and comets."
-  },
-  {
-    topic: "Photosynthesis",
-    keywords: ["photosynthesis", "plants make food"],
-    information: "Photosynthesis is the process by which green plants use sunlight, water and carbon dioxide to make food. Oxygen is released during this process."
-  },
-  {
-    topic: "Internet",
-    keywords: ["internet", "world wide web"],
-    information: "The Internet is a worldwide network of connected computers and devices that share information and communicate."
+    topic: "Large Language Models",
+    keywords: ["llm", "large language model", "language models"],
+    information: "Large Language Models are AI systems trained on large amounts of text. They can generate responses, summarize information, answer questions and work with language."
   },
   {
     topic: "Robotics",
-    keywords: ["robot", "robotics"],
-    information: "Robotics is the field of designing, building and programming robots to perform tasks."
+    keywords: ["robotics", "robot", "robots"],
+    information: "Robotics is the field of designing, building and programming robots. Robots can help people in manufacturing, healthcare, exploration, research and many other areas."
+  },
+  {
+    topic: "Algorithms",
+    keywords: ["algorithm", "algorithms"],
+    information: "An algorithm is a sequence of clear steps used to solve a problem or complete a task. Recipes, mathematical procedures and computer programs can all use algorithms."
+  },
+
+  // =========================
+  // COMPUTERS AND TECHNOLOGY
+  // =========================
+
+  {
+    topic: "Computer",
+    keywords: ["computer", "computers"],
+    information: "A computer is an electronic device that accepts input, processes data, stores information and produces output. Computers are used for communication, education, entertainment and research."
+  },
+  {
+    topic: "Internet",
+    keywords: ["internet", "online network"],
+    information: "The Internet is a worldwide network connecting computers and other devices. It allows people to communicate, access websites, exchange information and use online services."
+  },
+  {
+    topic: "Website",
+    keywords: ["website", "websites", "web page"],
+    information: "A website is a collection of related web pages available through the Internet. Websites are commonly built using HTML, CSS and JavaScript."
+  },
+  {
+    topic: "HTML",
+    keywords: ["html", "hypertext markup language"],
+    information: "HTML stands for HyperText Markup Language. It provides the structure of a web page using elements such as headings, paragraphs, buttons, images and links."
+  },
+  {
+    topic: "CSS",
+    keywords: ["css", "cascading style sheets"],
+    information: "CSS stands for Cascading Style Sheets. It controls the appearance of websites, including colours, fonts, spacing, layouts and animations."
+  },
+  {
+    topic: "JavaScript",
+    keywords: ["javascript", "js"],
+    information: "JavaScript is a programming language used to make websites interactive. It can control buttons, forms, animations, timers and many other website features."
   },
   {
     topic: "Python",
-    keywords: ["python", "programming language"],
-    information: "Python is a programming language known for its readable syntax. It is used in automation, websites, data science and artificial intelligence."
+    keywords: ["python", "python programming"],
+    information: "Python is a popular programming language known for its readable syntax. It is used in automation, websites, data science, education and artificial intelligence."
+  },
+  {
+    topic: "Application Programming Interface",
+    keywords: ["api", "application programming interface"],
+    information: "An API is a set of rules that allows different software programs to communicate and exchange information. APIs help applications use services provided by other systems."
+  },
+  {
+    topic: "Cybersecurity",
+    keywords: ["cybersecurity", "cyber security", "online safety"],
+    information: "Cybersecurity is the practice of protecting computers, networks and information from digital threats. Strong passwords, software updates and careful online behaviour help improve security."
+  },
+  {
+    topic: "Cloud Computing",
+    keywords: ["cloud computing", "cloud storage"],
+    information: "Cloud computing means using computing services such as storage, databases and software over the Internet instead of relying only on a local device."
+  },
+
+  // =========================
+  // SCIENCE AND PHYSICS
+  // =========================
+
+  {
+    topic: "Gravity",
+    keywords: ["gravity", "gravitation"],
+    information: "Gravity is a force of attraction between objects that have mass. Earth's gravity keeps us on the ground and causes objects to fall towards Earth."
+  },
+  {
+    topic: "Force",
+    keywords: ["force", "push and pull"],
+    information: "A force is a push or pull that can change an object's motion, direction or shape. Force is measured in newtons."
+  },
+  {
+    topic: "Energy",
+    keywords: ["energy", "forms of energy"],
+    information: "Energy is the ability to cause change or do work. Common forms include kinetic, potential, chemical, electrical, thermal, light and sound energy."
+  },
+  {
+    topic: "Light",
+    keywords: ["light", "visible light"],
+    information: "Light is a form of electromagnetic radiation that makes vision possible. It travels in straight lines through a uniform transparent medium and can be reflected, refracted or absorbed."
+  },
+  {
+    topic: "Sound",
+    keywords: ["sound", "sound waves"],
+    information: "Sound is produced by vibrations and travels through a medium as waves. It can travel through solids, liquids and gases, but not through a vacuum."
+  },
+  {
+    topic: "Electricity",
+    keywords: ["electricity", "electric current"],
+    information: "Electricity involves electric charges. Electric current is the flow of electric charge through a conductor. Electricity powers lights, appliances, computers and many other devices."
+  },
+  {
+    topic: "Atoms",
+    keywords: ["atom", "atoms"],
+    information: "Atoms are the basic units of ordinary matter. An atom contains protons and neutrons in its nucleus, with electrons around the nucleus."
+  },
+  {
+    topic: "Water Cycle",
+    keywords: ["water cycle", "rain cycle"],
+    information: "The water cycle is the continuous movement of water between Earth's surface and atmosphere. Its main stages include evaporation, condensation and precipitation."
+  },
+  {
+    topic: "Photosynthesis",
+    keywords: ["photosynthesis", "plant food"],
+    information: "Photosynthesis is the process through which green plants use sunlight, water and carbon dioxide to make glucose. Oxygen is released during this process."
+  },
+  {
+    topic: "Human Body",
+    keywords: ["human body", "body systems"],
+    information: "The human body is made up of different organ systems that work together. These include the digestive, respiratory, circulatory, nervous and skeletal systems."
+  },
+  {
+    topic: "DNA",
+    keywords: ["dna", "deoxyribonucleic acid", "genetic information"],
+    information: "DNA is a molecule that carries genetic instructions used in the growth, development and functioning of living organisms."
+  },
+
+  // =========================
+  // SPACE AND ASTRONOMY
+  // =========================
+
+  {
+    topic: "Solar System",
+    keywords: ["solar system", "planets"],
+    information: "Our solar system consists of the Sun, eight planets, their moons, dwarf planets, asteroids, comets and other objects held by the Sun's gravity."
+  },
+  {
+    topic: "Sun",
+    keywords: ["sun", "the sun"],
+    information: "The Sun is the star at the centre of our solar system. It provides the light and heat that make life on Earth possible."
+  },
+  {
+    topic: "Moon",
+    keywords: ["moon", "earth's moon"],
+    information: "The Moon is Earth's natural satellite. It reflects sunlight, has phases and influences ocean tides through its gravitational pull."
+  },
+  {
+    topic: "Black Holes",
+    keywords: ["black hole", "black holes"],
+    information: "A black hole is a region of space where gravity is so strong that nothing, not even light, can escape from inside its event horizon."
+  },
+  {
+    topic: "Milky Way",
+    keywords: ["milky way", "our galaxy"],
+    information: "The Milky Way is the galaxy containing our solar system. It is a large collection of stars, gas, dust and dark matter."
+  },
+
+  // =========================
+  // GEOGRAPHY AND NATURE
+  // =========================
+
+  {
+    topic: "Earth",
+    keywords: ["earth", "planet earth"],
+    information: "Earth is the third planet from the Sun. It has liquid water on its surface and supports a huge variety of living organisms."
+  },
+  {
+    topic: "Continents",
+    keywords: ["continent", "continents"],
+    information: "There are seven commonly recognised continents: Asia, Africa, North America, South America, Antarctica, Europe and Australia."
+  },
+  {
+    topic: "Oceans",
+    keywords: ["ocean", "oceans"],
+    information: "There are five commonly recognised oceans: Pacific, Atlantic, Indian, Southern and Arctic. Oceans cover most of Earth's surface."
+  },
+  {
+    topic: "Mountains",
+    keywords: ["mountain", "mountains"],
+    information: "Mountains are large natural elevations of Earth's surface. They can form through movements of tectonic plates, volcanic activity and other geological processes."
+  },
+  {
+    topic: "Ecosystem",
+    keywords: ["ecosystem", "ecosystems"],
+    information: "An ecosystem includes living organisms and the non-living environment around them. Plants, animals, microorganisms, water, air and soil interact within ecosystems."
+  },
+  {
+    topic: "Climate Change",
+    keywords: ["climate change", "global warming"],
+    information: "Climate change refers to long-term changes in Earth's temperatures and weather patterns. Human activities, especially burning fossil fuels, are a major cause of recent global warming."
+  },
+  {
+    topic: "Biodiversity",
+    keywords: ["biodiversity", "biological diversity"],
+    information: "Biodiversity means the variety of life on Earth, including different species, genes and ecosystems. It supports healthy natural environments."
+  },
+
+  // =========================
+  // HISTORY AND GENERAL KNOWLEDGE
+  // =========================
+
+  {
+    topic: "Ancient Civilizations",
+    keywords: ["ancient civilization", "ancient civilizations"],
+    information: "Ancient civilizations developed organised communities, governments, agriculture, trade, writing and architecture. Examples include the Indus Valley, Egyptian, Mesopotamian and Chinese civilizations."
+  },
+  {
+    topic: "Indian Independence",
+    keywords: ["indian independence", "independence of india", "15 august 1947"],
+    information: "India became independent from British rule on 15 August 1947. The freedom movement involved many leaders, organisations and ordinary citizens."
+  },
+  {
+    topic: "Mahatma Gandhi",
+    keywords: ["mahatma gandhi", "gandhi"],
+    information: "Mahatma Gandhi was an important leader of India's independence movement. He is widely remembered for promoting non-violence and peaceful resistance."
+  },
+  {
+    topic: "Indian Constitution",
+    keywords: ["indian constitution", "constitution of india"],
+    information: "The Constitution of India is the supreme law of the country. It came into effect on 26 January 1950 and establishes the structure of government and citizens' rights and duties."
+  },
+
+  // =========================
+  // MATHEMATICS
+  // =========================
+
+  {
+    topic: "Mathematics",
+    keywords: ["mathematics", "maths", "math"],
+    information: "Mathematics is the study of numbers, patterns, shapes, quantities and logical relationships. It includes arithmetic, algebra, geometry, statistics and more."
+  },
+  {
+    topic: "Algebra",
+    keywords: ["algebra", "algebraic expressions"],
+    information: "Algebra is a branch of mathematics that uses letters and symbols to represent unknown or changing numbers. It helps solve equations and describe mathematical relationships."
+  },
+  {
+    topic: "Geometry",
+    keywords: ["geometry", "shapes"],
+    information: "Geometry is the branch of mathematics that studies shapes, sizes, angles, lines, surfaces and spatial relationships."
+  },
+  {
+    topic: "Fractions",
+    keywords: ["fraction", "fractions"],
+    information: "A fraction represents part of a whole. It has a numerator on top and a denominator on the bottom. For example, 3/4 means three out of four equal parts."
+  },
+  {
+    topic: "Prime Numbers",
+    keywords: ["prime number", "prime numbers"],
+    information: "A prime number is a whole number greater than 1 that has exactly two positive factors: 1 and itself. Examples include 2, 3, 5, 7 and 11."
+  },
+
+  // =========================
+  // EVERYDAY LIFE AND PRODUCTIVITY
+  // =========================
+
+  {
+    topic: "Time Management",
+    keywords: ["time management", "manage time"],
+    information: "Time management means organising tasks and activities so that time is used effectively. Helpful methods include setting priorities, making schedules and breaking large tasks into smaller steps."
+  },
+  {
+    topic: "Productivity",
+    keywords: ["productivity", "productive", "get things done"],
+    information: "Productivity means making useful progress towards goals. Setting clear priorities, reducing distractions, taking breaks and reviewing progress can help."
+  },
+  {
+    topic: "To Do Lists",
+    keywords: ["to do list", "todo list", "task list"],
+    information: "A to-do list is a collection of tasks that need to be completed. Tasks can be organised by priority, deadline or category."
+  },
+  {
+    topic: "Focus",
+    keywords: ["focus", "concentration", "concentrate"],
+    information: "Focus is the ability to direct attention towards a task. A quiet workspace, clear goals and short breaks can help maintain concentration."
+  },
+  {
+    topic: "Learning",
+    keywords: ["learning", "learn better", "study methods"],
+    information: "Learning is the process of gaining knowledge or skills. Useful learning techniques include active recall, practice, explaining ideas in your own words and spaced repetition."
+  },
+  {
+    topic: "Sleep",
+    keywords: ["sleep", "sleeping"],
+    information: "Sleep is a natural process that allows the body and brain to rest and recover. Regular sleep supports memory, learning, mood and general wellbeing."
+  },
+  {
+    topic: "Communication",
+    keywords: ["communication", "communicate"],
+    information: "Communication is the exchange of information, thoughts and ideas. It can happen through speaking, writing, gestures, images and digital messages."
+  },
+  {
+    topic: "Newton's First Law",
+    keywords: ["newton first law", "law of inertia", "inertia"],
+    information: "Newton's First Law states that an object remains at rest or continues moving at a constant velocity in a straight line unless acted upon by an external unbalanced force. This property is called inertia."
+  },
+  {
+    topic: "Newton's Second Law",
+    keywords: ["newton second law", "f equals ma"],
+    information: "Newton's Second Law explains that force equals mass multiplied by acceleration. The formula is F = ma. A greater force produces greater acceleration for the same mass."
+  },
+  {
+    topic: "Newton's Third Law",
+    keywords: ["newton third law", "action reaction"],
+    information: "Newton's Third Law states that for every action, there is an equal and opposite reaction. These forces act on two different objects."
+  },
+  {
+    topic: "Pressure",
+    keywords: ["pressure", "atmospheric pressure"],
+    information: "Pressure is the force acting per unit area. Its SI unit is the pascal. Pressure increases when the same force acts over a smaller area."
+  },
+  {
+    topic: "Friction",
+    keywords: ["friction", "frictional force"],
+    information: "Friction is a force that opposes relative motion between surfaces in contact. It helps us walk, grip objects and stop vehicles, although it can also cause wear and heat."
+  },
+  {
+    topic: "Reflection",
+    keywords: ["reflection", "reflection of light"],
+    information: "Reflection is the bouncing back of light from a surface. The angle of incidence is equal to the angle of reflection."
+  },
+  {
+    topic: "Refraction",
+    keywords: ["refraction", "bending of light"],
+    information: "Refraction is the change in direction of light when it travels from one transparent medium to another because its speed changes."
+  },
+  {
+    topic: "Acids and Bases",
+    keywords: ["acids", "bases", "acid and base"],
+    information: "Acids and bases are two important groups of chemical substances. Acids have a pH below 7, bases have a pH above 7, and neutral solutions have a pH of 7 at standard conditions."
+  },
+  {
+    topic: "Periodic Table",
+    keywords: ["periodic table", "chemical elements"],
+    information: "The periodic table organises chemical elements according to their atomic numbers and recurring chemical properties. It helps scientists understand and compare elements."
+  },
+  {
+    topic: "Chemical Reactions",
+    keywords: ["chemical reaction", "chemical reactions"],
+    information: "A chemical reaction is a process in which substances called reactants change into new substances called products. Atoms are rearranged during a chemical reaction."
+  },
+  {
+    topic: "Cells",
+    keywords: ["cell", "cells", "cell biology"],
+    information: "A cell is the basic structural and functional unit of life. Some organisms consist of one cell, while plants, animals and humans contain many cells."
+  },
+  {
+    topic: "Plant Cells",
+    keywords: ["plant cell", "plant cells"],
+    information: "Plant cells generally have a cell wall, cell membrane, cytoplasm, nucleus, chloroplasts and a large central vacuole. Chloroplasts help plants perform photosynthesis."
+  },
+  {
+    topic: "Animal Cells",
+    keywords: ["animal cell", "animal cells"],
+    information: "Animal cells have a cell membrane, cytoplasm, nucleus and other organelles. Unlike typical plant cells, they do not have a cell wall or chloroplasts."
+  },
+  {
+    topic: "Digestive System",
+    keywords: ["digestive system", "digestion"],
+    information: "The digestive system breaks food into smaller substances that the body can absorb. It includes the mouth, oesophagus, stomach, small intestine and large intestine."
+  },
+  {
+    topic: "Respiratory System",
+    keywords: ["respiratory system", "breathing", "lungs"],
+    information: "The respiratory system helps the body exchange gases. It takes oxygen into the body and removes carbon dioxide. The lungs are its main organs."
+  },
+  {
+    topic: "Circulatory System",
+    keywords: ["circulatory system", "blood circulation"],
+    information: "The circulatory system transports blood around the body. The heart pumps blood through blood vessels, delivering oxygen and nutrients and carrying away waste products."
+  },
+  {
+    topic: "Solar Eclipse",
+    keywords: ["solar eclipse", "sun eclipse"],
+    information: "A solar eclipse occurs when the Moon passes between Earth and the Sun, blocking some or all of the Sun from view for certain locations. Never look directly at the Sun without proper certified solar viewing protection."
+  },
+  {
+    topic: "Lunar Eclipse",
+    keywords: ["lunar eclipse", "moon eclipse"],
+    information: "A lunar eclipse occurs when Earth passes between the Sun and the Moon, causing Earth's shadow to fall on the Moon."
+  },
+  {
+    topic: "International Space Station",
+    keywords: ["international space station", "iss", "space station"],
+    information: "The International Space Station is a large research laboratory that orbits Earth. Astronauts from different countries live and work there to conduct scientific experiments."
+  },
+  {
+    topic: "Mars",
+    keywords: ["mars", "red planet"],
+    information: "Mars is the fourth planet from the Sun. It is often called the Red Planet because iron-rich dust gives much of its surface a reddish appearance."
+  },
+  {
+    topic: "Artificial Satellites",
+    keywords: ["artificial satellite", "artificial satellites"],
+    information: "Artificial satellites are human-made objects placed into orbit around Earth or another celestial body. They support communication, navigation, weather forecasting and scientific research."
+  },
+  {
+    topic: "India",
+    keywords: ["india", "republic of india"],
+    information: "India is a country in South Asia. Its capital is New Delhi. It has a rich variety of languages, traditions, landscapes and cultures. India is a parliamentary democratic republic."
+  },
+  {
+    topic: "Indian Parliament",
+    keywords: ["indian parliament", "parliament of india"],
+    information: "The Parliament of India is the national law-making body. It consists of the President of India and two houses: the Lok Sabha and the Rajya Sabha."
+  },
+  {
+    topic: "Fundamental Rights",
+    keywords: ["fundamental rights", "rights of indian citizens"],
+    information: "Fundamental Rights are constitutional rights guaranteed under Part III of the Indian Constitution. They protect important freedoms and help ensure equality and justice."
+  },
+  {
+    topic: "Democracy",
+    keywords: ["democracy", "democratic government"],
+    information: "Democracy is a form of government in which people have a role in choosing their representatives and influencing public decisions. Free and fair elections are an important feature."
+  },
+  {
+    topic: "Mount Everest",
+    keywords: ["mount everest", "everest"],
+    information: "Mount Everest is the highest mountain above sea level. It is located in the Himalayas on the border between Nepal and the Tibet Autonomous Region of China."
+  },
+  {
+    topic: "Artificial Neural Networks",
+    keywords: ["neural network", "artificial neural network"],
+    information: "Artificial neural networks are computing systems inspired by simplified ideas about biological nervous systems. They use connected units called neurons to identify patterns in data."
+  },
+  {
+    topic: "Natural Language Processing",
+    keywords: ["natural language processing", "nlp"],
+    information: "Natural Language Processing is a field of AI that helps computers work with human language. Applications include translation, text summarisation, speech recognition and chatbots."
+  },
+  {
+    topic: "Computer Memory",
+    keywords: ["computer memory", "ram", "rom"],
+    information: "Computer memory stores information used by a computer. RAM is temporary working memory, while ROM generally stores instructions that are retained without power."
+  },
+  {
+    topic: "Databases",
+    keywords: ["database", "databases"],
+    information: "A database is an organised collection of information that can be stored, searched, updated and managed. Databases are used by websites, schools, businesses and applications."
   }
+
 ];
+   
 function searchKnowledge(question) {
   const q = question.toLowerCase();
 
