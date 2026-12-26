@@ -417,7 +417,9 @@ function speakReply(text) {
 
     addMessage(text, "qren-user");
     input.value = "";
-    addMessage(getReply(text), "qren-bot");
+    const reply = getReply(text);
+addMessage(reply, "qren-bot");
+speakReply(reply);
   }
 
   send.addEventListener("click", sendMessage);
