@@ -367,8 +367,58 @@
     messages.scrollTop = messages.scrollHeight;
   }
 
-  function getReply(text) {
-    const t = text.toLowerCase();
+    const qrenKnowledge = [
+  {
+    topic: "Artificial Intelligence",
+    keywords: ["ai", "artificial intelligence"],
+    information: "Artificial Intelligence is technology that allows computers to perform tasks that normally require human intelligence, such as understanding language, recognizing patterns and solving problems."
+  },
+  {
+    topic: "Machine Learning",
+    keywords: ["machine learning", "ml"],
+    information: "Machine Learning is a branch of AI in which computers learn patterns from data and use those patterns to make predictions or decisions."
+  },
+  {
+    topic: "Gravity",
+    keywords: ["gravity", "gravitation"],
+    information: "Gravity is a force of attraction between objects that have mass. Earth's gravity keeps us on the ground and makes objects fall towards Earth."
+  },
+  {
+    topic: "Solar System",
+    keywords: ["solar system", "planets"],
+    information: "Our solar system consists of the Sun, eight planets, their moons, dwarf planets, asteroids and comets."
+  },
+  {
+    topic: "Photosynthesis",
+    keywords: ["photosynthesis", "plants make food"],
+    information: "Photosynthesis is the process by which green plants use sunlight, water and carbon dioxide to make food. Oxygen is released during this process."
+  },
+  {
+    topic: "Internet",
+    keywords: ["internet", "world wide web"],
+    information: "The Internet is a worldwide network of connected computers and devices that share information and communicate."
+  },
+  {
+    topic: "Robotics",
+    keywords: ["robot", "robotics"],
+    information: "Robotics is the field of designing, building and programming robots to perform tasks."
+  },
+  {
+    topic: "Python",
+    keywords: ["python", "programming language"],
+    information: "Python is a programming language known for its readable syntax. It is used in automation, websites, data science and artificial intelligence."
+  }
+];
+function searchKnowledge(question) {
+  const q = question.toLowerCase();
+
+  const found = qrenKnowledge.find(entry =>
+    entry.keywords.some(keyword => q.includes(keyword))
+  );
+
+  return found ? found.topic + ": " + found.information : null;
+}
+  function getReply(text) {    const t = text.toLowerCase();
 
     if (t.includes("hello") || t.includes("hi")) {
       return "Hello! I'm QREN. What would you like to do today?";
@@ -425,7 +475,8 @@ function readLatestReply() {
 
     addMessage(text, "qren-user");
     input.value = "";
-    const reply = getReply(text);
+    const knowledgeAnswer = searchKnowledge(text);
+const reply = knowledgeAnswer || getReply(text);
     latestReply = reply;
 addMessage(reply, "qren-bot");
   }
