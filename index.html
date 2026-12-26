@@ -273,5 +273,143 @@
     renderTasks();
     updateClock();
   </script>
+  
+<style>
+#qren-chat {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 24px 0;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+#qren-messages {
+  height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0;
+}
+.qren-msg {
+  padding: 12px;
+  border-radius: 14px;
+  max-width: 85%;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.qren-bot {
+  background: #334155;
+  align-self: flex-start;
+}
+.qren-user {
+  background: #527bea;
+  align-self: flex-end;
+}
+#qren-chat-controls {
+  display: flex;
+  gap: 8px;
+}
+#qren-input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: white;
+  font-size: 16px;
+}
+#qren-send {
+  background: #527bea;
+  color: white;
+  border: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+</style>
+
+<section id="qren-chat">
+  <h2>✦ QREN Chat</h2>
+  <p>Talk to your personal assistant.</p>
+
+  <div id="qren-messages" aria-live="polite">
+    <div class="qren-msg qren-bot">
+      Hello! I'm QREN. How can I help you today?
+    </div>
+  </div>
+
+  <div id="qren-chat-controls">
+    <input
+      id="qren-input"
+      type="text"
+      placeholder="Message QREN..."
+    />
+    <button id="qren-send">Send</button>
+  </div>
+</section>
+
+<script>
+(function () {
+  const input = document.getElementById("qren-input");
+  const send = document.getElementById("qren-send");
+  const messages = document.getElementById("qren-messages");
+
+  function addMessage(text, type) {
+    const message = document.createElement("div");
+    message.className = "qren-msg " + type;
+    message.textContent = text;
+    messages.appendChild(message);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function getReply(text) {
+    const t = text.toLowerCase();
+
+    if (t.includes("hello") || t.includes("hi")) {
+      return "Hello! I'm QREN. What would you like to do today?";
+    }
+
+    if (t.includes("your name")) {
+      return "My name is QREN, your personal productivity assistant!";
+    }
+
+    if (t.includes("time")) {
+      return "You can use my Focus Timer to manage your time!";
+    }
+
+    if (t.includes("study")) {
+      return "Try studying one topic at a time, with short breaks between sessions.";
+    }
+
+    if (t.includes("productive") || t.includes("plan")) {
+      return "Let's make a plan! First, write down your three most important tasks.";
+    }
+
+    if (t.includes("help")) {
+      return "I can help with study planning, productivity, task ideas and time management.";
+    }
+
+    return "I'm still learning! Try asking me about studying, planning, time or productivity.";
+  }
+
+  function sendMessage() {
+    const text = input.value.trim();
+    if (!text) return;
+
+    addMessage(text, "qren-user");
+    input.value = "";
+    addMessage(getReply(text), "qren-bot");
+  }
+
+  send.addEventListener("click", sendMessage);
+
+  input.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") sendMessage();
+  });
+})();
+</script>
 </body>
 </html>
