@@ -835,11 +835,21 @@ const qrenKnowledge = [
   }
   ];
    
+function normalizeText(value) {
+  return value.toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function searchKnowledge(question) {
-  const q = question.toLowerCase();
+  const q = normalizeText(question);
 
   const found = qrenKnowledge.find(entry =>
-    entry.keywords.some(keyword => q.includes(keyword))
+    entry.keywords.some(keyword =>
+      q.includes(normalizeText(keyword))
+    )
   );
 
   return found ? found.topic + ": " + found.information : null;
